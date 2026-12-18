@@ -42,6 +42,8 @@ def upstream_transport(config: Config) -> StdioTransport:
         env["GOOGLE_ADS_LOGIN_CUSTOMER_ID"] = config.login_customer_id
     if config.developer_token:
         env["GOOGLE_ADS_DEVELOPER_TOKEN"] = config.developer_token
+    if os.environ.get("LD_LIBRARY_PATH"):
+        env["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
     return StdioTransport(command=config.upstream_command, args=list(config.upstream_args), env=env, keep_alive=True)
 
 
